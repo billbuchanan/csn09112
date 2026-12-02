@@ -3,7 +3,7 @@
 ## Coursework Prep (Snort on Windows)
 If you prefer Linux, you can follow the main steps of the section, but use Linux commands. 
 
-Set up a Microsoft Windows server (from AWS), the Windows server on vSoC or your laptop, and then install Snort V 2.9 [here](https://www.snort.org/downloads/snort/Snort_2_9_20_Installer.x64.exe) in the folder c:\snort. Next, locate the snort.exe (c:\snort\bin\snort.exe) program and download the coursework as a pcap file [here](http://asecuritysite.com/cw.zip). Next, create a rules file to detect the connection between the bot and the controller, and save it as cw.rules:
+Set up a Microsoft Windows server (from AWS), the Windows server on Apporto or your laptop, and then install Snort V 2.9 [here](https://www.snort.org/downloads/snort/Snort_2_9_20_Installer.x64.exe) in the folder c:\snort_new. Next, locate the snort.exe (c:\snort_new\bin\snort.exe) program and download the coursework as a pcap file [here](https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.pcap.zip). Next, create a rules file to detect the connection between the bot and the controller, and save it as cw.rules:
 
 ```
 # Connection detection
@@ -15,13 +15,13 @@ alert tcp any any -> any 5004 (msg:"Port 5004";sid:10004)
 alert tcp any any -> any 5005 (msg:"Port 5005";sid:10005)
 
 
-# Content detection (e.g. "bye")
-alert tcp any any -> any 5000 (msg:"Port 5000 command bye"; content:"bye"; sid:11000)
-alert tcp any any -> any 5001 (msg:"Port 5001 command bye"; content:"bye"; sid:11001)
-alert tcp any any -> any 5002 (msg:"Port 5002 command bye"; content:"bye"; sid:11002)
-alert tcp any any -> any 5003 (msg:"Port 5003 command bye"; content:"bye"; sid:11003)
-alert tcp any any -> any 5004 (msg:"Port 5004 command bye"; content:"bye"; sid:11004)
-alert tcp any any -> any 5005 (msg:"Port 5005 command bye"; content:"bye"; sid:11005)
+# Content detection (e.g. "connecting")
+alert tcp any any -> any 5000 (msg:"Port 5000 command connecting"; content:"connecting"; sid:11000)
+alert tcp any any -> any 5001 (msg:"Port 5001 command connecting"; content:"connecting"; sid:11001)
+alert tcp any any -> any 5002 (msg:"Port 5002 command connecting"; content:"connecting"; sid:11002)
+alert tcp any any -> any 5003 (msg:"Port 5003 command connecting"; content:"connecting"; sid:11003)
+alert tcp any any -> any 5004 (msg:"Port 5004 command connecting"; content:"connecting"; sid:11004)
+alert tcp any any -> any 5005 (msg:"Port 5005 command connecting"; content:"connecting"; sid:11005)
 
 # Some additional pre-processor things
 preprocessor stream5_global: track_tcp yes, \
@@ -43,6 +43,7 @@ preprocessor stream5_udp: timeout 180
 
 ```
 
+>Note: If snort reports an error stating that the PCAP is "not a regular file", this issue can be resolved by opening the PCAP in wireshark on the Windows device and then saving it as a new file, ensuring to keep the default file type offered. This will then ensure that the PCAP is in the same format that snort expects it to be. 
 
 Now, create a subfolder named log:
 
@@ -53,7 +54,7 @@ mkdir log
 Now run with:
 
 ```
-c:\snort\bin\snort.exe -c cw.rules -r cw.pcap -k none -l log
+c:\snort_new\bin\snort.exe -c cw.rules -r cw_2026_2027.pcap -k none -l log
 ```
 The reason for the -k none is that we have checksum errors in the Wireshark packets:
 ```
@@ -80,7 +81,7 @@ TCP TTL:128 TOS:0x2 ID:55884 IpLen:20 DgmLen:49 DF
 TCP TTL:128 TOS:0x0 ID:55887 IpLen:20 DgmLen:40 DF
 ***A**** Seq: 0x9A031128  Ack: 0xC0DAF1E2  Win: 0x27F8  TcpLen: 20
 
-[**] [1:11000:0] Port 5000 command bye [**]
+[**] [1:11000:0] Port 5000 command connecting [**]
 [Priority: 0] 
 11/13-15:03:13.689070 10.0.0.106:59444 -> 10.0.0.106:5000
 TCP TTL:128 TOS:0x2 ID:55888 IpLen:20 DgmLen:45 DF
@@ -94,28 +95,28 @@ We can see that the connection to Port 5000 was detected twice, and that the "by
 Now we will detect a range of ports with:
 
 ```
-alert tcp any any -> any 5000:5005 (msg:"Command 'bye'"; content:"bye"; sid:11000)
+alert tcp any any -> any 5000:5005 (msg:"Command 'connecting'"; content:"connecting"; sid:11000)
 ```
 
 This now gives:
 
 ```
-[**] [1:11000:0] Command 'bye' [**]
+[**] [1:11000:0] Command 'connecting' [**]
 [Priority: 0] 
 11/13-15:03:13.689070 10.0.0.106:59444 -> 10.0.0.106:5000
 TCP TTL:128 TOS:0x2 ID:55888 IpLen:20 DgmLen:45 DF
 ***AP*** Seq: 0x9A031128  Ack: 0xC0DAF1E2  Win: 0x27F8  TcpLen: 20
 ```
-Next, we can detect the controller response of "MYzJQjYmKdJkBxEe87tDowzbefGKZCYM1VmmRfLf2A4=" with:
+Next, we can detect the controller response of "3a4a6b99ab30d85c56e36409443911d3" with:
 
 ```
-alert tcp any 5000:5005 -> any any (msg:"Command 'MYz Base64 detected'"; content:"MYzJQjYmKdJkBxEe87tDowzbefGKZCYM1VmmRfLf2A4=";nocase; sid:11001)
+alert tcp any 5000:5005 -> any any (msg:"Command 'Looping detected'"; content:"3a4a6b99ab30d85c56e36409443911d3";nocase; sid:11001)
 
 ```
 This gives:
 
 ```
-[**] [1:11001:0] Command 'MYz Base64 detected' [**]
+[**] [1:11001:0] Command 'MYz Looping detected' [**]
 [Priority: 0] 
 11/13-15:03:27.029538 10.0.0.106:5000 -> 10.0.0.106:59446
 TCP TTL:128 TOS:0x2 ID:55911 IpLen:20 DgmLen:86 DF
