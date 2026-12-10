@@ -113,15 +113,13 @@ The report should use the Harvard format for all of the references and, if possi
 # Usage of AI tools
 The use of AI tools is not recommended for any part of this coursework. Any use of them **must** be referenced within the coursework - and for all instances of their usage. The coursework should also contain a statement at the start of the coursework which defines whether AI tools have been used or not and a justification for their usage, such as:
 
-```
-This coursework does not contain any usage of AI tools and is the sole work of the author
-```
+
+**This coursework does not contain any usage of AI tools and is the sole work of the author**
+
 
 or:
 
-```
-This coursework contains the usage of AI tools with Section X.X and Section X.Y. These have been used because [give justification].
-```
+**This coursework contains the usage of AI tools with Section X.X and Section X.Y. These have been used because [give justification].**
 # Helper
 This section contains a helper section for you to get Snort to work.
 
