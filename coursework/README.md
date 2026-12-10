@@ -18,7 +18,7 @@ or:
 
 
 # GitHub
-**You must show your progress within GitHub**, and it should be shared with the module leader (Bill). All submitted work in the PDF report will be assessed against your GitHub.
+**You must show your progress within GitHub**, and it should be shared with the module leader (Bill). All submitted work in the PDF report will be assessed against your GitHub, and you must add your GitHub as a reference in your coursework submission.
 
 # Outline Requirements
 
