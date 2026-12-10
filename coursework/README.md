@@ -67,12 +67,12 @@ Analyse the operation of the running Bot agent and Botnet controller, including 
 
 Your GitHub will be used to assess progress and documentation.
 
-### D.3 IDS Detector [30 marks]
+## D.3 IDS Detector [30 marks]
 From your botnet analysis, create and test a basic prototype detection system for the Botnet agent and controller using an IDS sensor.  Create IDS rules/signatures to detect the bot activity and not too many false positives. This section could show the Snort rules with descriptions of how they work, and screenshots of the testing/outputs and discussion on this. 
 
 Your GitHub will be used to assess progress and documentation.
 
-## References/Presentation [10 marks]
+## D.4 References/Presentation [10 marks]
 
 The academic report should be written in a formal style, in 3rd person, and well presented. Full academic referencing of peer-reviewed papers, technical papers, books, and websites, using the IEEE  or APA referencing format.
 
@@ -82,7 +82,7 @@ The academic report should be written in a formal style, in 3rd person, and well
 
 The report should use the Harvard format for all of the references and, if possible, should include EVERY reference to material sourced from other places. Also, the report should be up to 20 pages long (where appendices do not count in the page count).  Your progress through the coursework should be documented on your GitHub, and you can make reference to it in your report.
 
-# Running the bot and controller
+# E Running the bot and controller
 You can download the Bot onto the Linux machine using:
 
 ```
@@ -122,10 +122,10 @@ The bot and the controller should connect to each other. A sample Wireshark trac
 
 Note: **The bot and controller use TCP Ports 5000-5010, so please open them up on your firewall**
 
-# Helper
+# F Helper
 This section contains a helper section for you to get Snort to work.
 
-## Coursework Prep (Snort on Windows)
+## F.1 Coursework Prep (Snort on Windows)
 If you prefer Linux, you can follow the main steps of the section, but use Linux commands. 
 
 Set up a Microsoft Windows server (from AWS), the Windows server on vSoC or your laptop, and then install Snort V 2.9 [here](https://www.snort.org/downloads/snort/Snort_2_9_20_Installer.x64.exe) in the folder c:\snort. Next, locate the snort.exe (c:\snort\bin\snort.exe) program and download the coursework as a pcap file [here](http://asecuritysite.com/cw.zip). Next, create a rules file to detect the connection between the bot and the controller, and save it as cw.rules:
@@ -251,7 +251,7 @@ Now, try this approach on the pcap file that you have captured for the coursewor
 
 Now, try this approach on the pcap file that you have captured for the coursework, and try to detect the commands that the controller sends to the bot.
 
-## Setting up the bot and the controller
+## F.2 Setting up the bot and the controller
 Run the controller first and it will wait for a connection from the bot. Now run the bot with the IP address of the controller. The bot will run for a short time, and then stop. Make sure that you run Wireshark to listen to the traffic between the bot and the controller. A sample Wireshark trace is [here](https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.pcap.zip). A sample TCP flow analysis gives:
 
 <img width="3168" height="1812" alt="image" src="https://github.com/user-attachments/assets/b7be0126-db41-46ed-a44f-a67346cbfe4b" />
