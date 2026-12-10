@@ -44,16 +44,16 @@ To test and capture traffic, you can also run on the same host, and within diffe
 
 <img width="1990" height="912" alt="image" src="https://github.com/user-attachments/assets/dceb9ba6-4f86-4ebb-bd24-ea072018add3" />
 
-## Marking schedule
+# Marking schedule
 
 The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. **There should be a reference to your GitHub in the report**, and which should contain documentation related to the incident report (on the reporting of behaviour of the bot and the controller) and mitigation (through your IDS setup). The hand-in date is Friday 18 December 2026 (11:55 pm). It will be marked as follows:
 
-### Research [20 marks]
+## Research [20 marks]
 
 A brief literature review towards your botnet analysis method and IDS rule development, demonstrating an understanding of the topics and using research from a variety of quality sources (cited in the text). Try to include some critical analysis - for example, strengths and weaknesses, justification, and highlighting findings which inform the later work - and possibly recent examples and how they were analysed.
 <p align="right">[20 marks]</p>
 
-### Botnet Analysis [40 marks]
+## Botnet Analysis [40 marks]
 
 Analyse the operation of the running Bot agent and Botnet controller, including any connections created by the bot, host activities on the victim, any communications between the bot and controller, and any network scanning by the bot. For example, screenshots and brief discussion for: botnet components running, analysis tools, outputs and interesting data, tools and outputs of cracking codes, with a brief discussion.  
 
@@ -72,17 +72,17 @@ From your botnet analysis, create and test a basic prototype detection system fo
 
 Your GitHub will be used to assess progress and documentation.
 
-### References/Presentation [10 marks]
+## References/Presentation [10 marks]
 
-The academic report should be written in a formal style, in 3rd person, and well presented.
-Full academic referencing of peer-reviewed papers, technical papers, books, and websites, using the IEEE referencing format.
+The academic report should be written in a formal style, in 3rd person, and well presented. Full academic referencing of peer-reviewed papers, technical papers, books, and websites, using the IEEE  or APA referencing format.
+
 - Reference all materials used, citing every reference in the body of the report.
-- All references cited should be listed at the end of the report, using IEEE referencing format.
+- All references cited should be listed at the end of the report, using IEEE or APA referencing format.
 
 
 The report should use the Harvard format for all of the references and, if possible, should include EVERY reference to material sourced from other places. Also, the report should be up to 20 pages long (where appendices do not count in the page count).  Your progress through the coursework should be documented on your GitHub, and you can make reference to it in your report.
 
-## Running the bot and controller
+# Running the bot and controller
 You can download the Bot onto the Linux machine using:
 
 ```
