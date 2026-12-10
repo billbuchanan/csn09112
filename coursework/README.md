@@ -46,12 +46,12 @@ To test and capture traffic, you can also run on the same host, and within diffe
 
 # D Marking schedule
 
-The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. **There should be a reference to your GitHub in the report**, and which should contain documentation related to the incident report (on the reporting of behaviour of the bot and the controller) and mitigation (through your IDS setup). The hand-in date is Friday 18 December 2026 (11:55 pm). It will be marked as follows:
+The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. **There should be a reference to your GitHub in the report**, and which should contain documentation related to the incident report (on the reporting of behaviour of the bot and the controller) and mitigation (through your IDS setup). The hand-in date is **Friday 18 December 2026 (11:59 pm)**. It will be marked as follows.
 
 ## D.1 Research [20 marks]
 
 A brief literature review towards your botnet analysis method and IDS rule development, demonstrating an understanding of the topics and using research from a variety of quality sources (cited in the text). Try to include some critical analysis - for example, strengths and weaknesses, justification, and highlighting findings which inform the later work - and possibly recent examples and how they were analysed.
-<p align="right">[20 marks]</p>
+
 
 ## D.2 Botnet Analysis [40 marks]
 
