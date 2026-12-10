@@ -5,7 +5,7 @@ Author: Professor Bill Buchanan OBE
 
 The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. The hand-in date is Friday 18 December 2026 (11:55pm) and can be submitted [here](https://moodle.napier.ac.uk/mod/turnitintooltwo/view.php?id=3053505). 
 
-# Usage of AI tools
+# A Usage of AI tools
 The use of AI tools is not recommended for any part of this coursework. Any use of them **must** be referenced within the coursework - and for all instances of their usage. The coursework should also contain a statement at the start of the coursework which defines whether AI tools have been used or not and a justification for their usage, such as:
 
 
@@ -17,10 +17,10 @@ or:
 **This coursework contains the usage of AI tools with Section X.X and Section X.Y. These have been used because [give justification].**
 
 
-# GitHub
+# B GitHub
 **You must show your progress within GitHub**, and it should be shared with the module leader (Bill). All submitted work in the PDF report will be assessed against your GitHub, and you must add your GitHub as a reference in your coursework submission.
 
-# Outline Requirements
+# C Outline Requirements
 
 Botnets are a particular problem and where bot agents may infect machines inside an organisation’s network and connect back to a botnet controller that can receive commands and undertake malicious activities. The focus of this coursework is to create a virtualised testbed environment to analyse a particular botnet agent and the communications to its controller, and then to create and test a detection system to detect its activities. Tasks include:
 
@@ -44,16 +44,16 @@ To test and capture traffic, you can also run on the same host, and within diffe
 
 <img width="1990" height="912" alt="image" src="https://github.com/user-attachments/assets/dceb9ba6-4f86-4ebb-bd24-ea072018add3" />
 
-# Marking schedule
+# D Marking schedule
 
 The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. **There should be a reference to your GitHub in the report**, and which should contain documentation related to the incident report (on the reporting of behaviour of the bot and the controller) and mitigation (through your IDS setup). The hand-in date is Friday 18 December 2026 (11:55 pm). It will be marked as follows:
 
-## Research [20 marks]
+## D.1 Research [20 marks]
 
 A brief literature review towards your botnet analysis method and IDS rule development, demonstrating an understanding of the topics and using research from a variety of quality sources (cited in the text). Try to include some critical analysis - for example, strengths and weaknesses, justification, and highlighting findings which inform the later work - and possibly recent examples and how they were analysed.
 <p align="right">[20 marks]</p>
 
-## Botnet Analysis [40 marks]
+## D.2 Botnet Analysis [40 marks]
 
 Analyse the operation of the running Bot agent and Botnet controller, including any connections created by the bot, host activities on the victim, any communications between the bot and controller, and any network scanning by the bot. For example, screenshots and brief discussion for: botnet components running, analysis tools, outputs and interesting data, tools and outputs of cracking codes, with a brief discussion.  
 
@@ -67,7 +67,7 @@ Analyse the operation of the running Bot agent and Botnet controller, including 
 
 Your GitHub will be used to assess progress and documentation.
 
-### IDS Detector [30 marks]
+### D.3 IDS Detector [30 marks]
 From your botnet analysis, create and test a basic prototype detection system for the Botnet agent and controller using an IDS sensor.  Create IDS rules/signatures to detect the bot activity and not too many false positives. This section could show the Snort rules with descriptions of how they work, and screenshots of the testing/outputs and discussion on this. 
 
 Your GitHub will be used to assess progress and documentation.
