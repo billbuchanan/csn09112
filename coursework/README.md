@@ -3,52 +3,24 @@
 # CSN09112 - Incident Report for Botnet Analysis and IDS Mitigation
 Author: Professor Bill Buchanan OBE
 
-The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. The hand-in date is Friday 18 December 2026 (11:55pm) and can be submitted [here](https://moodle.napier.ac.uk/mod/turnitintooltwo/view.php?id=3053505). It will be marked as follows:
+The coursework should be submitted via Turnitin (through Moodle) in a PDF format, if possible. The hand-in date is Friday 18 December 2026 (11:55pm) and can be submitted [here](https://moodle.napier.ac.uk/mod/turnitintooltwo/view.php?id=3053505). 
 
-## Running the bot and controller
-You can download the Bot onto the Linux machine using:
-
-```
-wget 'https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.zip?raw=true'
-mv cw_2026_2027.zip?raw=true cw2026_2027.zip
-unzip cw2026_2027.zip
-```
+# Usage of AI tools
+The use of AI tools is not recommended for any part of this coursework. Any use of them **must** be referenced within the coursework - and for all instances of their usage. The coursework should also contain a statement at the start of the coursework which defines whether AI tools have been used or not and a justification for their usage, such as:
 
 
-Set up the controller to run on Linux and the botnet to run on Windows. Go to your Windows machine on the DMZ and download the ZIP file. You can run the controller on our Linux machine with:</p>
+**This coursework does not contain any usage of AI tools and is the sole work of the author**
 
-```
-> mono c.exe
-```
 
-The output should show the form of:
+or:
 
-```
-Bot Controller Version 9.0 -  - 2026/2027 (27 Oct 2026)
-```
+**This coursework contains the usage of AI tools with Section X.X and Section X.Y. These have been used because [give justification].**
 
-Take note of the controller's IP address (W.X.Y.Z). Now go to your Windows machine, and run:</p>
 
-```
-> b.exe W.X.Y.Z MATRIC
-```
-and where MATRIC is your Matriculation Number.
-
-```
-> b.exe 10.0.0.106 40000000
-Bot Version 9.0 - 2026/2027 (27 Oct 2026)
-Hello: 40000000 Botnet ID: 320933250
-$$?[+][+].~[+]+]
-```
-
-The bot and the controller should connect to each other. A sample Wireshark trace is [here](https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.pcap.zip).
-
-Note: **The bot and controller use TCP Ports 5000-5010, so please open them up on your firewall**
-
-## GitHub
+# GitHub
 **You must show your progress within GitHub**, and it should be shared with the module leader (Bill). All submitted work in the PDF report will be assessed against your GitHub.
 
-## Outline Requirements
+# Outline Requirements
 
 Botnets are a particular problem and where bot agents may infect machines inside an organisation’s network and connect back to a botnet controller that can receive commands and undertake malicious activities. The focus of this coursework is to create a virtualised testbed environment to analyse a particular botnet agent and the communications to its controller, and then to create and test a detection system to detect its activities. Tasks include:
 
@@ -110,16 +82,46 @@ Full academic referencing of peer-reviewed papers, technical papers, books, and 
 
 The report should use the Harvard format for all of the references and, if possible, should include EVERY reference to material sourced from other places. Also, the report should be up to 20 pages long (where appendices do not count in the page count).  Your progress through the coursework should be documented on your GitHub, and you can make reference to it in your report.
 
-# Usage of AI tools
-The use of AI tools is not recommended for any part of this coursework. Any use of them **must** be referenced within the coursework - and for all instances of their usage. The coursework should also contain a statement at the start of the coursework which defines whether AI tools have been used or not and a justification for their usage, such as:
+## Running the bot and controller
+You can download the Bot onto the Linux machine using:
+
+```
+wget 'https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.zip?raw=true'
+mv cw_2026_2027.zip?raw=true cw2026_2027.zip
+unzip cw2026_2027.zip
+```
 
 
-**This coursework does not contain any usage of AI tools and is the sole work of the author**
+Set up the controller to run on Linux and the botnet to run on Windows. Go to your Windows machine on the DMZ and download the ZIP file. You can run the controller on our Linux machine with:</p>
 
+```
+> mono c.exe
+```
 
-or:
+The output should show the form of:
 
-**This coursework contains the usage of AI tools with Section X.X and Section X.Y. These have been used because [give justification].**
+```
+Bot Controller Version 9.0 -  - 2026/2027 (27 Oct 2026)
+```
+
+Take note of the controller's IP address (W.X.Y.Z). Now go to your Windows machine, and run:</p>
+
+```
+> b.exe W.X.Y.Z MATRIC
+```
+and where MATRIC is your Matriculation Number.
+
+```
+> b.exe 10.0.0.106 40000000
+Bot Version 9.0 - 2026/2027 (27 Oct 2026)
+Hello: 40000000 Botnet ID: 320933250
+$$?[+][+].~[+]+]
+```
+
+The bot and the controller should connect to each other. A sample Wireshark trace is [here](https://github.com/billbuchanan/csn09112/blob/master/coursework/cw_2026_2027.pcap.zip).
+
+Note: **The bot and controller use TCP Ports 5000-5010, so please open them up on your firewall**
+
 # Helper
 This section contains a helper section for you to get Snort to work.
 
